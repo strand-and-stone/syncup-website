@@ -35,6 +35,20 @@ const nextConfig: NextConfig = {
         source: "/images/hero-app-screenshot.png",
         headers: [{ key: "Content-Type", value: "image/jpeg" }],
       },
+      // Social image routes only. path-to-regexp rejects a literal trailing
+      // `*` (`opengraph-image*` → Unexpected MODIFIER). Generated URLs are
+      // `/opengraph-image`, `/twitter-image` (query string is not part of the
+      // path), and, inside a route group with generateImageMetadata,
+      // `/blog/{slug}/opengraph-image-{hash}/{id}`. `{-:hash}?` and `/:id?`
+      // cover that suffix and id at the root and any depth.
+      {
+        source: "/:path*/opengraph-image{-:hash}?/:id?",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/:path*/twitter-image{-:hash}?/:id?",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       {
         source: "/(.*)",
         headers: [
