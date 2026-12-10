@@ -65,7 +65,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.16, ease }}
           >
-            <StoreBadges />
+            <StoreBadges linkLocation="hero" />
           </motion.div>
         </div>
       </div>

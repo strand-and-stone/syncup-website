@@ -75,6 +75,35 @@ gtag('config', '${GA_MEASUREMENT_ID}', {
   allow_google_signals: false,
   allow_ad_personalization_signals: false
 });
+document.addEventListener("click", function (event) {
+  var node = event.target;
+  if (!node) return;
+  if (node.nodeType !== 1) node = node.parentElement;
+  if (!node || typeof node.closest !== "function") return;
+  var anchor = node.closest("a");
+  if (!anchor) return;
+  var href = anchor.getAttribute("href") || "";
+  var appStore = false;
+  if (href.indexOf("itms-apps:") === 0) {
+    appStore = true;
+  } else {
+    try {
+      var host = new URL(href, window.location.href).hostname.toLowerCase();
+      appStore = host === "apps.apple.com" || host === "itunes.apple.com";
+    } catch (e) {
+      appStore = false;
+    }
+  }
+  if (!appStore || typeof window.gtag !== "function") return;
+  var linkLocation = anchor.getAttribute("data-link-location");
+  if (!linkLocation) {
+    linkLocation = window.location.pathname.indexOf("/blog/") === 0 ? "blog" : "body";
+  }
+  window.gtag("event", "app_store_tap", {
+    link_location: linkLocation,
+    page_path: window.location.pathname
+  });
+});
           `.trim()}
         </Script>
         <Suspense fallback={null}>

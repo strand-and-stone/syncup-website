@@ -61,6 +61,9 @@ export default function HowPairingWorksPage() {
           The{" "}
           <a
             href="https://apps.apple.com/us/app/syncup-partner-alarm-clock/id6760364103"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-link-location="body"
             className="text-teal hover:underline"
           >
             App Store listing

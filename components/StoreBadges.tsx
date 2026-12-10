@@ -11,11 +11,14 @@ type StoreBadgesProps = {
   className?: string;
   /** `left`: centered below lg (stacked hero / tablet), start from lg+ (two-column hero). `center`: always centered. */
   align?: "left" | "center";
+  /** Sets `data-link-location` on the App Store anchor. Hero and the lower CTA pass different values. */
+  linkLocation?: "hero" | "body";
 };
 
 export function StoreBadges({
   className = "",
   align = "left",
+  linkLocation,
 }: StoreBadgesProps) {
   const justify =
     align === "center"
@@ -35,6 +38,7 @@ export function StoreBadges({
           href={STORE_LINKS.appStore}
           target="_blank"
           rel="noopener noreferrer"
+          {...(linkLocation ? { "data-link-location": linkLocation } : {})}
           className="inline-block transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

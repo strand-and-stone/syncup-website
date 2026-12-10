@@ -37,7 +37,7 @@ export function FinalCta() {
           plan together.
         </motion.p>
         <div className="mt-10 flex w-full justify-center">
-          <StoreBadges align="center" />
+          <StoreBadges align="center" linkLocation="body" />
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-xs leading-relaxed text-zinc-500">
           SyncUp is a scheduling tool, not a medical or safety device. Phone settings, time changes,

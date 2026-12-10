@@ -416,6 +416,7 @@ export function DaylightSavingArticle({
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-link-location="blog"
               className="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-200"
             >
               Download SyncUp on the App Store
