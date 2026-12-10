@@ -158,6 +158,7 @@ export default function FaqPage() {
             href={STORE_LINKS.appStore}
             target="_blank"
             rel="noopener noreferrer"
+            data-link-location="body"
             className="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-200"
           >
             Open App Store

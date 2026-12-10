@@ -93,6 +93,24 @@ function withInlineCallouts(content: string): string {
   return next;
 }
 
+function appStoreLinkLocation(href: string | undefined): "blog" | undefined {
+  if (!href) {
+    return undefined;
+  }
+  if (href.startsWith("itms-apps:")) {
+    return "blog";
+  }
+  try {
+    const host = new URL(href, "https://syncupalarm.com").hostname.toLowerCase();
+    if (host === "apps.apple.com" || host === "itunes.apple.com") {
+      return "blog";
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
 function DownloadCallout({ body }: { body?: string }) {
   const copy =
     body ??
@@ -192,6 +210,7 @@ export function MarkdownBody({ content, inlineCta = true }: MarkdownBodyProps) {
         ),
         a: ({ href, children }) => {
           const external = href?.startsWith("http");
+          const linkLocation = appStoreLinkLocation(href);
           return (
             <a
               href={href}
@@ -199,6 +218,7 @@ export function MarkdownBody({ content, inlineCta = true }: MarkdownBodyProps) {
               {...(external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
+              {...(linkLocation ? { "data-link-location": linkLocation } : {})}
             >
               {children}
             </a>
