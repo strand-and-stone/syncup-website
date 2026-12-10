@@ -132,8 +132,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.description,
+      title: head?.title ?? post.title,
+      description: head?.description ?? post.description,
       creator: SITE.name,
     },
   };
