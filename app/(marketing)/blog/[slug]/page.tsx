@@ -46,6 +46,59 @@ type Props = { params: Promise<{ slug: string }> };
 const HEAVY_SLEEPER_ALARM_SLUG = "alarm-for-heavy-sleepers";
 const CHRONOTYPES_SLUG = "chronotypes-couples-sleep-compatibility";
 
+/**
+ * Signed brief 53 head copy (CWS, Dec 10, 2026). These are the full rendered
+ * `<title>` and meta description. Frontmatter title, h1, and description stay
+ * the on-page and schema copy.
+ */
+const BRIEF_53_HEAD: Record<string, { title: string; description: string }> = {
+  "alarm-for-heavy-sleepers": {
+    title: "Alarm for Heavy Sleepers: Solo and Shared Setups",
+    description:
+      "Sleep through alarms? Setup usually beats volume: move the phone, add a backup alarm, and a second cue like vibration or a partner. Includes a 7-day check.",
+  },
+  "apple-watch-and-shared-wake-routines": {
+    title: "Can Apple Watch Share an Alarm Between Two People?",
+    description:
+      "No. Each Apple Watch follows its own iPhone, so your partner's Watch won't ring for your alarm. Push Alerts sends your iPhone alarm to your own Watch.",
+  },
+  "daylight-saving-shared-alarms": {
+    title: "Daylight Saving and Shared Alarms: What to Check",
+    description:
+      "An iPhone on automatic time changes its own clock; alarms keep their set times. Before clocks change, check time zone, alarm list and any shared alarm.",
+  },
+  "wake-up-without-waking-partner": {
+    title: "Wake Up Without Waking Your Partner: Try a Wrist Alarm",
+    description:
+      "An Apple Watch in Silent Mode taps your wrist instead of making noise. Add a dim light, keep the phone on your side, and agree on snooze rules.",
+  },
+  "best-shared-alarm-apps-couples-2026": {
+    title: "Shared Alarm Apps for Couples: A 5-Question Checklist",
+    description:
+      "Comparing shared alarm apps? Ask five questions: shared schedules, reliability, privacy, time zones and quiet modes. A checklist, not a ranking.",
+  },
+  "long-distance-couple-alarm-guide": {
+    title: "Long-Distance Couples: Waking Up Together Across Time Zones",
+    description:
+      'Long-distance? Agree a shared wake window, add one small ritual, and sync the alarm so you stop texting "did you set yours?" Time zones covered.',
+  },
+  "couples-waking-up-together-research": {
+    title: "Do Couples Need to Wake Up Together? What Research Says",
+    description:
+      "Research doesn't say couples must wake at the same minute. It suggests shared routines and regular rhythms can reduce friction. Limits included.",
+  },
+};
+
+function documentTitleIsAbsolute(slug: string): boolean {
+  return (
+    slug in BRIEF_53_HEAD ||
+    slug === DAYLIGHT_SAVING_SLUG ||
+    slug === IPHONE_ALARM_GUIDE_SLUG ||
+    slug === HEAVY_SLEEPER_ALARM_SLUG ||
+    slug === CHRONOTYPES_SLUG
+  );
+}
+
 export async function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
 }
@@ -56,20 +109,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) {
     return { title: "Not found" };
   }
+  const head = BRIEF_53_HEAD[slug];
+  const documentTitle = head?.title ?? post.title;
+  const metaDescription = head?.description ?? post.description;
   return {
-    title:
-      slug === DAYLIGHT_SAVING_SLUG ||
-      slug === IPHONE_ALARM_GUIDE_SLUG ||
-      slug === HEAVY_SLEEPER_ALARM_SLUG ||
-      slug === CHRONOTYPES_SLUG
-        ? { absolute: post.title }
-        : post.title,
-    description: post.description,
+    title: documentTitleIsAbsolute(slug)
+      ? { absolute: documentTitle }
+      : documentTitle,
+    description: metaDescription,
     alternates: { canonical: `/blog/${slug}` },
     keywords: post.keywords,
     openGraph: {
-      title: post.title,
-      description: post.description,
+      title: head?.title ?? post.title,
+      description: head?.description ?? post.description,
       url: `${SITE.domain}/blog/${slug}`,
       type: "article",
       publishedTime: post.date,
